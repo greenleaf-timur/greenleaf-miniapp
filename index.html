@@ -14,6 +14,8 @@
 @media (prefers-color-scheme: light){
   :root{ --bg:#f6f5f1; --surface:#ffffff; --surface-2:#eeece4; --line:#e2ded2; --ink:#14211c; --muted:#6c7a72; --accent:#8a6d33; --accent-ink:#fff; }
 }
+:root.light{ --bg:#f6f5f1; --surface:#ffffff; --surface-2:#eeece4; --line:#e2ded2; --ink:#14211c; --muted:#6c7a72; --accent:#8a6d33; --accent-ink:#fff; }
+:root.dark{ --bg:#0b1512; --surface:#12211c; --surface-2:#1b2b25; --line:#22362f; --ink:#f2f4f1; --muted:#93a89f; --accent:#c8a96a; --accent-ink:#1a1206; }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:92px}
@@ -191,9 +193,15 @@ document.querySelectorAll(".tab").forEach(function (t) {
     document.getElementById("v-team").classList.toggle("on", v === "team");
   });
 });
-if (tg && tg.themeParams && tg.themeParams.bg_color) {
-  try { document.documentElement.style.setProperty("--bg", tg.themeParams.bg_color); } catch (e) {}
+function applyTheme() {
+  if (!tg) return;
+  var mode = tg.colorScheme === "light" ? "light" : "dark";
+  document.documentElement.classList.remove("light", "dark");
+  document.documentElement.classList.add(mode);
+  try { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); } catch (e) {}
 }
+applyTheme();
+if (tg) { try { tg.onEvent("themeChanged", applyTheme); } catch (e) {} }
 render();
 </script>
 </body>
