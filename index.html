@@ -163,15 +163,15 @@ img{display:block}
   <div class="tcard">
     <h2>Покупайте на 50% дешевле</h2>
     <p>Продукция, которой вы пользуетесь каждый день, по партнёрской цене. Без взносов и обязательств: сначала разобраться, потом решать.</p>
-    <p>Рядом Тимур Шаханов: маркетолог, который учит команду продвигаться через интернет и ИИ.</p>
+    <p>Внутри ИИ-клуба GreenLeaf — готовая система обучения привлечению через интернет и поддержка личного куратора.</p>
     <button class="btn main" data-link="team"><i class="ph ph-phone-call"></i>Оставить заявку</button>
-    <button class="btn ghost" style="width:100%;margin-top:8px" data-link="ask"><i class="ph ph-chat-circle-dots"></i>Вопрос Тимуру</button>
+    <button class="btn ghost" style="width:100%;margin-top:8px" data-link="ask"><i class="ph ph-chat-circle-dots"></i>Вопрос куратору</button>
   </div>
   <div class="steps">
     <div class="step"><i class="ph ph-storefront"></i><div><b>Смотрите каталог</b><span>Цена для клиента и партнёра в каждой карточке.</span></div></div>
     <div class="step"><i class="ph ph-chats-circle"></i><div><b>Задайте вопрос</b><span>Ответим лично, по телефону, в Zoom или WhatsApp.</span></div></div>
     <div class="step"><i class="ph ph-tag"></i><div><b>Первый заказ со скидкой</b><span>Начните с того, чем пользуетесь каждый день.</span></div></div>
-    <div class="step"><i class="ph ph-rocket-launch"></i><div><b>Если захотите больше</b><span>Тимур покажет, как находить клиентов онлайн: контент, воронки, ИИ-боты.</span></div></div>
+    <div class="step"><i class="ph ph-rocket-launch"></i><div><b>Если захотите больше</b><span>Пошаговые инструкции и ИИ-инструменты помогут находить клиентов онлайн без навязывания.</span></div></div>
   </div>
 </div></section>
 
@@ -216,7 +216,7 @@ var CH = /[?&]ch=wa(&|$)/i.test(location.search) ? "wa" : "tg";
 var WA = "https://wa.me/77074682237?text=";
 function botLink(kind, code) {
   if (CH === "wa") {
-    var t = { team: "Хочу в команду", ask: "Хочу задать вопрос Тимуру", p: "Вопрос по товару " + code, o: "Заказ " + code }[kind];
+    var t = { team: "Скидка 50%", ask: "Вопрос куратору", p: "Вопрос по товару " + code, o: "Заказ " + code }[kind];
     return WA + encodeURIComponent(t);
   }
   return BOT + "?start=" + (code ? kind + code : kind);
