@@ -164,8 +164,8 @@ img{display:block}
     <h2>Покупайте на 50% дешевле</h2>
     <p>Продукция, которой вы пользуетесь каждый день, по партнёрской цене. Без взносов и обязательств: сначала разобраться, потом решать.</p>
     <p>Рядом Тимур Шаханов: маркетолог, который учит команду продвигаться через интернет и ИИ.</p>
-    <button class="btn main" data-go="https://t.me/greenleaf_consult_bot?start=team"><i class="ph ph-phone-call"></i>Оставить заявку</button>
-    <button class="btn ghost" style="width:100%;margin-top:8px" data-go="https://t.me/timurman77"><i class="ph ph-telegram-logo"></i>Написать Тимуру</button>
+    <button class="btn main" data-link="team"><i class="ph ph-phone-call"></i>Оставить заявку</button>
+    <button class="btn ghost" style="width:100%;margin-top:8px" data-link="ask"><i class="ph ph-chat-circle-dots"></i>Вопрос Тимуру</button>
   </div>
   <div class="steps">
     <div class="step"><i class="ph ph-storefront"></i><div><b>Смотрите каталог</b><span>Цена для клиента и партнёра в каждой карточке.</span></div></div>
@@ -191,6 +191,16 @@ window.__DATA={"rows":[{"c":"LYA110","n":"Очищающее увлажняющ�
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 var BOT = "https://t.me/greenleaf_consult_bot";
+// Канал: ?ch=wa — каталог открыт из WhatsApp, кнопки ведут в WhatsApp-бота; иначе — в Telegram-бота
+var CH = /[?&]ch=wa(&|$)/i.test(location.search) ? "wa" : "tg";
+var WA = "https://wa.me/77074682237?text=";
+function botLink(kind, code) {
+  if (CH === "wa") {
+    var t = { team: "Хочу в команду", ask: "Хочу задать вопрос Тимуру", p: "Вопрос по товару " + code, o: "Заказ " + code }[kind];
+    return WA + encodeURIComponent(t);
+  }
+  return BOT + "?start=" + (code ? kind + code : kind);
+}
 var PAGE = 40;
 var rows = window.__DATA.rows, cats = window.__DATA.cats;
 var state = { q: "", cat: "", sort: "", shown: PAGE, open: null };
@@ -254,8 +264,8 @@ function openCard(r) {
     '<div class="perk"><i class="ph-fill ph-seal-percent"></i><div>Можно на 50% дешевле<span>Оставьте заявку, перезвоним и расскажем, как покупать по партнёрской цене.</span></div></div>' +
     "</div>";
   document.getElementById("actions").innerHTML =
-    '<button class="btn ghost" data-go="' + BOT + "?start=p" + esc(r.c) + '"><i class="ph ph-chat-circle-dots"></i>Вопрос</button>' +
-    '<button class="btn main" data-go="' + BOT + "?start=o" + esc(r.c) + '"><i class="ph ph-shopping-bag"></i>Заказать</button>';
+    '<button class="btn ghost" data-go="' + esc(botLink("p", r.c)) + '"><i class="ph ph-chat-circle-dots"></i>Вопрос</button>' +
+    '<button class="btn main" data-go="' + esc(botLink("o", r.c)) + '"><i class="ph ph-shopping-bag"></i>Заказать</button>';
   document.getElementById("panel").scrollTop = 0;
   document.getElementById("sheet").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -297,7 +307,10 @@ document.getElementById("list").addEventListener("click", function (e) {
 });
 document.getElementById("back").addEventListener("click", closeCard);
 document.getElementById("panel").addEventListener("click", function (e) { if (e.target.closest("#closeX")) closeCard(); });
-document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) openTg(b.getAttribute("data-go")); });
+document.addEventListener("click", function (e) {
+  var l = e.target.closest("[data-link]"); if (l) { openTg(botLink(l.getAttribute("data-link"))); return; }
+  var b = e.target.closest("[data-go]"); if (b) openTg(b.getAttribute("data-go"));
+});
 if (tg && tg.BackButton) { try { tg.BackButton.onClick(closeCard); } catch (e) {} }
 document.querySelectorAll(".tab").forEach(function (x) {
   x.addEventListener("click", function () {
