@@ -203,7 +203,15 @@ function botLink(kind, code) {
 }
 var PAGE = 40;
 var rows = window.__DATA.rows, cats = window.__DATA.cats;
-var state = { q: "", cat: "", sort: "", shown: PAGE, open: null };
+var params = new URLSearchParams(location.search);
+var initCat = params.get("cat") || "";
+if (initCat && cats.indexOf(initCat) === -1) initCat = "";
+var initQ = params.get("q") || "";
+var state = { q: initQ, cat: initCat, sort: "", shown: PAGE, open: null };
+if (initQ) {
+  var qEl = document.getElementById("q");
+  if (qEl) { qEl.value = initQ; document.getElementById("sbox").classList.add("has"); }
+}
 
 var money = function (n) { return Number(n || 0).toLocaleString("ru-RU") + " тг"; };
 var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); };
@@ -223,8 +231,8 @@ function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !
 
 document.getElementById("count").textContent = rows.length + " " + plural(rows.length, "товар", "товара", "товаров");
 var chipList = [""].concat(cats.slice().sort(function (a, b) { return (b === "Новый товар") - (a === "Новый товар"); }));
-document.getElementById("chips").innerHTML = chipList.map(function (c, i) {
-  return '<button class="chip' + (i === 0 ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c ? catLabel(c) : "Все") + "</button>";
+document.getElementById("chips").innerHTML = chipList.map(function (c) {
+  return '<button class="chip' + (c === state.cat ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c ? catLabel(c) : "Все") + "</button>";
 }).join("");
 
 function filtered() {
