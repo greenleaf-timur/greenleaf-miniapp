@@ -210,7 +210,15 @@ var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, fu
 var norm = function (s) { return String(s || "").toLowerCase().replace(/ё/g, "е"); };
 var catLabel = function (k) { return k === "Новый товар" ? "Новинки" : k; };
 var buzz = function (t) { try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} };
-function openTg(url) { buzz(); if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} } window.open(url, "_blank"); }
+function openTg(url) {
+  buzz();
+  // Ссылка в этого же бота: открываем чат и закрываем каталог, иначе окно каталога закрывает ответ бота
+  if (tg && tg.openTelegramLink && url.indexOf("t.me/") > -1) {
+    try { tg.openTelegramLink(url); setTimeout(function () { try { tg.close(); } catch (e) {} }, 400); return; } catch (e) {}
+  }
+  if (tg && tg.openLink) { try { tg.openLink(url); return; } catch (e) {} }
+  window.open(url, "_blank");
+}
 function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
 
 document.getElementById("count").textContent = rows.length + " " + plural(rows.length, "товар", "товара", "товаров");
